@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Portal de Formación — Liverpool</title><style>
+:root{--navy:#003366;--white:#ffffff;--grey:#f4f4f4;--silver:#cccccc;--accent:#e6007e;--text:#333333;}
+body{margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--grey);color:var(--text)}
+header{background:var(--navy);color:var(--white);padding:20px 40px;display:flex;justify-content:space-between;align-items:center}
+.container{display:grid;grid-template-columns:260px 1fr;gap:30px;padding:30px 40px}
+aside{background:var(--white);padding:20px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.card{background:var(--white);padding:25px;border-radius:8px;margin-bottom:20px;border-left:5px solid var(--navy);box-shadow:0 2px 5px rgba(0,0,0,0.05)}
+h1,h2,h3{color:var(--navy);margin-top:0}
+button{background:var(--navy);color:var(--white);border:none;padding:10px 20px;border-radius:4px;cursor:pointer}
+.pill{background:var(--grey);padding:5px 10px;border-radius:4px;font-size:0.85em;display:inline-block;margin-right:10px}
+.nav-item{display:block;padding:10px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--grey)}
+.nav-item:hover{background:var(--grey)}
+</style></head><body><header><div><h1 style="color:white;margin:0">Portal de Formación Liverpool</h1></div><div class="small">Excelencia en Servicio y Valor</div></header>
+<div class="container"><aside>
+<a href="#" class="nav-item" onclick="show('inicio')">Inicio</a>
+<a href="#" class="nav-item" onclick="show('roles')">Roles Operativos</a>
+<a href="#" class="nav-item" onclick="show('quiz')">Evaluación</a>
+</aside><main>
+<section id="inicio" class="view"><div class="card"><h2>Bienvenidos al Portal de Formación</h2><p>Nuestro propósito es servir al cliente en todo lugar, todos los días, toda la vida. Esta herramienta apoya el aprendizaje del documento "Deber Ser 2025" para fortalecer nuestra productividad, innovación e integridad.</p></div></section>
+<section id="roles" class="view" style="display:none"><div class="card"><h2>Roles</h2><p>Selecciona tu rol para ver las actividades clave alineadas a los valores Liverpool.</p><div id="rolesList"></div></div></section>
+<section id="quiz" class="view" style="display:none"><div class="card"><h2>Evaluación rápida</h2><p id="qText">Cargando...</p><button onclick="check()">Ver respuesta</button><p id="qAns"></p></div></section>
+</main></div>
+<script>
+const data={
+'Vendedor':['Superar presupuesto de ventas','Impulsar servicios VAS','Mantener orden en piso','Garantizar satisfacción total'],
+'Jefe':['Superar presupuesto de venta','Garantizar cumplimiento de políticas','Promover Lineamientos de Servicio'],
+'Gerente':['Superar presupuesto de utilidad','Prevención de pérdidas','Impulsar clima organizacional']
+};
+function show(id){document.querySelectorAll('.view').forEach(v=>v.style.display='none');document.getElementById(id).style.display='block';}
+const list=document.getElementById('rolesList');
+Object.entries(data).forEach(([r,acts])=>{
+    let div=document.createElement('div');div.innerHTML=`<h3>${r}</h3><ul>${acts.map(a=>`<li>${a}</li>`).join('')}</ul>`;list.appendChild(div);
+});
+document.getElementById('qText').textContent="¿Cuál es la misión de Liverpool?";
+function check(){document.getElementById('qAns').textContent="Servir al cliente en todo lugar, todos los días, toda la vida.";}
+</script></body></html>
